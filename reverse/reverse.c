@@ -3,13 +3,13 @@
 
 char* reverse_n(char* str, size_t len)
 {
-    if (str) {
+    if (str && len) {
         char* start = str;
         char* end = str + len - 1;
         while (start < end) {
-            *start ^= *end;
-            *end ^= *start;
-            *start++ ^= *end--;
+            char tmp = *start;
+            *start++ = *end;
+            *end-- = tmp;
         }
     }
     return str;
@@ -17,6 +17,7 @@ char* reverse_n(char* str, size_t len)
 
 char* reverse(char* str)
 {
+    // In-place
     return reverse_n(str, (str) ? strlen(str) : 0);
 }
 
